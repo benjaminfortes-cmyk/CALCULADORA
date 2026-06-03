@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculadora Score SETROF · CMP</title>
+<link rel="icon" type="image/png" href="favicon.png?v=2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  :root{
+    --cmp-blue:#0066CC;--cmp-blue-2:#2E90F2;--cmp-dark:#004A99;--cmp-darker:#002F6C;
+    --cmp-gold:#F5A623;--cmp-gold-2:#FFC857;--cmp-light:#E8F2FF;--white:#fff;
+    --gray-bg:#F4F7FB;--gray-text:#4A5568;--text-dark:#1A2744;--green-2:#34A853;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',sans-serif;color:var(--text-dark);background:var(--gray-bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--cmp-blue);color:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ════ TOP BAR ════ */
+  .cmp-topbar{background:var(--cmp-darker);padding:10px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .cmp-topbar-left{color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.5px}
+  .cmp-topbar-right{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .cmp-topbar-link{color:rgba(255,255,255,.7);font-size:12px;text-decoration:none;transition:color .2s;position:relative}
+  .cmp-topbar-link::after{content:'';position:absolute;left:0;bottom:-3px;width:100%;height:1.5px;background:var(--cmp-gold);transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+  .cmp-topbar-link:hover{color:var(--cmp-gold)}
+  .cmp-topbar-link:hover::after{transform:scaleX(1)}
+  .cmp-topbar-mainbtn{background:linear-gradient(110deg,#F5A623 0%,#FFC857 45%,#F5A623 55%,#E8941A 100%);background-size:220% 100%;color:var(--cmp-darker);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:6px 16px;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px rgba(245,166,35,.5);transition:all .2s;animation:cmp-btn-glow 5.5s linear infinite,cmp-btn-pulse 2.8s ease-in-out infinite}
+  .cmp-topbar-mainbtn:hover{background:#fff;color:var(--cmp-darker);animation-play-state:paused}
+  @keyframes cmp-btn-glow{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+  @keyframes cmp-btn-pulse{0%,100%{box-shadow:0 2px 10px rgba(245,166,35,.5)}50%{box-shadow:0 2px 18px rgba(245,166,35,.85)}}
+  @media(prefers-reduced-motion:reduce){.cmp-topbar-mainbtn{animation:none}}
+  .cmp-topbar-date{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.03em;color:#ffd98a;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.38);padding:5px 13px;border-radius:999px;white-space:nowrap}
+  .cmp-topbar-date i{font-size:13px;color:var(--cmp-gold)}
+
+  .sec-label{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--cmp-blue);display:inline-flex;align-items:center;gap:11px}
+  .sec-label::before{content:"";width:30px;height:2.5px;background:var(--cmp-blue);border-radius:2px}
+
+  /* ════════ CALCULADORA NOTA LA UTLIAM FUE DE 03-06-3036 CON AGRADO DE LA FORMA DE +20 PARA NO DEJAR CORTADO A ALGUIEN AFUERA SINMOTI ════════ */
+  @property --cp{syntax:'<number>';inherits:false;initial-value:0}
+  .calc-section{position:relative;overflow:hidden;min-height:calc(100vh - 44px);padding:70px 0 80px;color:#fff;
+    background:radial-gradient(circle at 86% 12%,rgba(46,144,242,.42),transparent 46%),radial-gradient(circle at 6% 92%,rgba(46,144,242,.22),transparent 48%),linear-gradient(150deg,#001536 0%,#002F6C 52%,#0A4DA0 128%)}
+  .calc-section .wrap{position:relative;z-index:2}
+  .calc-head{text-align:center;max-width:660px;margin:0 auto 26px}
+  .calc-head .sec-label{justify-content:center;color:#7fc0ff}
+  .calc-head .sec-label::before{background:#7fc0ff}
+  .calc-head h2{font-weight:900;font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.02em;margin-top:12px;color:#fff}
+  .calc-lead{color:#cfe0f5;margin-top:13px;font-size:1.05rem;line-height:1.55}
+  .calc-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+  .calc-tab{font-family:inherit;cursor:pointer;font-weight:700;font-size:.9rem;color:#cfe0f5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:11px 24px;border-radius:999px;transition:.2s}
+  .calc-tab:hover{background:rgba(255,255,255,.15)}
+  .calc-tab.is-active{background:#fff;color:var(--cmp-darker);border-color:#fff;box-shadow:0 12px 26px -12px rgba(0,0,0,.55)}
+  .calc-bonus{display:none;align-items:flex-start;gap:13px;max-width:780px;margin:0 auto 22px;padding:14px 18px;border-radius:14px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.34);color:#ffe7bd}
+  .calc-bonus.show{display:flex}
+  .calc-bonus .cb-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#FFC857,#F5A623);color:#3a2400;font-weight:900;font-size:.78rem;letter-spacing:-.02em;box-shadow:0 6px 16px -5px rgba(245,166,35,.7)}
+  .calc-bonus .cb-tx{font-size:.85rem;line-height:1.55}
+  .calc-bonus .cb-tx b{color:#FFE3A8;font-weight:800}
+  .calc-panel{display:grid;grid-template-columns:1fr 372px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 44px 100px -34px rgba(0,0,0,.65)}
+  .calc-form{padding:30px 30px 34px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
+  .calc-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .calc-field label{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cmp-blue);display:flex;align-items:center;gap:8px}
+  .calc-field label .wq{margin-left:auto;color:#9fb3cf;font-weight:700;font-size:.64rem;letter-spacing:.04em;text-transform:none}
+  .calc-select{font-family:inherit;font-size:.9rem;font-weight:600;color:var(--text-dark);background:#f4f7fb;border:1.5px solid #e1eaf5;border-radius:11px;padding:12px 38px 12px 14px;cursor:pointer;-webkit-appearance:none;appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230066CC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 13px center;transition:.18s}
+  .calc-select:focus{outline:none;border-color:var(--cmp-blue);background-color:#fff;box-shadow:0 0 0 4px rgba(0,102,204,.12)}
+  .calc-result{--rg:linear-gradient(160deg,#0a6fd8,#0452a6);background:var(--rg);padding:34px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:background .45s ease}
+  .calc-gauge{position:relative;width:172px;height:172px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(#fff calc(var(--cp)*1%),rgba(255,255,255,.18) 0);transition:--cp .6s cubic-bezier(.2,.8,.2,1)}
+  .calc-gauge::before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--rg);box-shadow:inset 0 2px 10px rgba(0,0,0,.25)}
+  .calc-gauge .g-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+  .calc-gauge .g-n{font-weight:900;font-size:3.3rem;line-height:1;color:#fff;letter-spacing:-.03em}
+  .calc-gauge .g-l{margin-top:4px;font-size:.6rem;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.82)}
+  .calc-cat{margin-top:20px;display:inline-flex;align-items:center;gap:13px}
+  .calc-cat .lt{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:1.9rem;color:#fff;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4)}
+  .calc-cat .ct{text-align:left}
+  .calc-cat .ct .cn{font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+  .calc-cat .ct .cv{font-weight:800;font-size:1.05rem;color:#fff;margin-top:2px}
+  .calc-desc{margin-top:16px;font-size:.86rem;color:rgba(255,255,255,.92);line-height:1.5;max-width:30ch}
+  .calc-note{text-align:center;color:#9fb6d8;font-size:.78rem;margin-top:22px}
+  @media(max-width:860px){.calc-panel{grid-template-columns:1fr}.calc-result{order:-1}}
+  @media(max-width:560px){.calc-form{grid-template-columns:1fr}.cmp-topbar{padding:8px 20px}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR  -->
+<div class="cmp-topbar">
+  <span class="cmp-topbar-left">Compañía Minera del Pacífico S.A. · Una empresa del Grupo CAP</span>
+  <div class="cmp-topbar-right">
+    <span class="cmp-topbar-date"><i class="ph ph-calendar-check"></i>Última actualización · Junio 2026</span>
+    <a href="index.html" class="cmp-topbar-link" target="_blank" rel="noopener">Portal informativo para Dani y Pablo</a>
+    <a href="https://benjaminfortes-cmyk.github.io/Portal_Proveedores_CMP/" class="cmp-topbar-mainbtn" target="_blank" rel="noopener"><i class="ph ph-globe" style="font-size:1.2em;vertical-align:text-bottom;margin-right:4px;"></i> Página principal</a>
+  </div>
+</div>
+
+<!-- CALCULADORA ultimos cambios oficialess 03-06 para el sistema -->
+<section class="calc-section" id="calculadora">
+  <div class="wrap">
+    <div class="calc-head">
+      <div class="sec-label">Herramienta para conocer el proceso</div>
+      <h2>Calcula tu puntaje</h2>
+      <p class="calc-lead">Selecciona una opción en cada criterio y obtén tu <b>puntaje ponderado</b> y tu <b>categoría</b> en tiempo real, según las fórmulas oficiales de cada sistema.</p>
+    </div>
+    <div class="calc-tabs" role="tablist">
+      <button type="button" class="calc-tab is-active" data-sys="01">Sistema Score 01</button>
+      <button type="button" class="calc-tab" data-sys="02">Sistema Score 02</button>
+    </div>
+    <div class="calc-bonus" id="calcBonus">
+      <span class="cb-ic">+20</span>
+      <div class="cb-tx"><b>Bono base de +20 puntos en la dimensión Experiencia.</b> Se calcula como <b>Años·0.6 + Hierro·0.4 + 20</b>, con tope máximo de 100. Este bono asegura un piso mínimo de experiencia para todo postulante y calibra el puntaje dentro del rango de categorías A · B · C.</div>
+    </div>
+    <div class="calc-panel">
+      <form class="calc-form" id="calcForm"></form>
+      <aside class="calc-result" id="calcResult">
+        <div class="calc-gauge"><div class="g-in"><span class="g-n" id="calcNum">0</span><span class="g-l">PUNTAJE / 100</span></div></div>
+        <div class="calc-cat"><span class="lt" id="calcLetter">—</span><div class="ct"><div class="cn">Categoría</div><div class="cv" id="calcCatName">Selecciona opciones</div></div></div>
+        <div class="calc-desc" id="calcDesc">Tu resultado aparecerá aquí a medida que completes los criterios.</div>
+      </aside>
+    </div>
+    <p class="calc-note">* Herramienta oficial actualizada. El puntaje final es el actual que recibe ambos sistemas, según las fórmulas oficiales.</p>
+  </div>
+</section>
+
+<script>
+  (function(){
+    const grads={
+      green:'linear-gradient(160deg,#1E8A3C,#34A853)',
+      lime:'linear-gradient(160deg,#4F9E27,#83C13B)',
+      amber:'linear-gradient(160deg,#D98A14,#F5B23A)',
+      red:'linear-gradient(160deg,#A82B20,#E0584A)'
+    };
+    const SYS={
+      '01':{
+        type:'lineal',
+        criteria:[
+          {key:'ubicacion',label:'Ubicación',w:0.25,opts:[['≤ 30 km',100],['≤ 50 km',80],['≤ 80 km',60],['≤ 100 km',40],['≤ 120 km',20],['> 120 km',10]]},
+          {key:'permisos',label:'Permisos',w:0.25,opts:[['Ambos permisos',100],['Uno',50],['Ninguno',0]]},
+          {key:'infra',label:'Infraestructura',w:0.20,opts:[['Planta + equipos',100],['Solo planta',70],['Solo equipos',50],['Ninguna',15]]},
+          {key:'producto',label:'Producto',w:0.10,opts:[['Pellet Feed',100],['Sinter Feed',85],['Granzas',70],['Sinter Feed Bajo Grado',55],['Preconcentrado P40–P50',40],['Otro',0]]},
+          {key:'volumen',label:'Volumen Anual',w:0.10,opts:[['≥ 100.000 ton',100],['≥ 50.000 ton',80],['≥ 20.000 ton',60],['≥ 10.000 ton',40],['≥ 5.000 ton',20],['< 5.000 ton',10]]},
+          {key:'solvencia',label:'Solvencia',w:0.10,opts:[['Alta',100],['Media',60],['Baja',20],['Otro',0]]}
+        ],
+        classes:[[75,'A','green','Proveedor prioritario, avance directo a evaluación.'],[50,'B','lime','Proveedor con potencial, requiere validación de un factor.'],[25,'C','amber','Proveedor condicionado, mejoras necesarias para avanzar.'],[0,'D','red','No cumple los umbrales mínimos para CMP.']]
+      },
+      '02':{
+        type:'grupos',
+        criteria:[
+          {key:'produccion',label:'Producción Mensual',grp:'op',sw:0.5,opts:[['5.000+ ton/mes',100],['2.000 – 5.000 ton/mes',70],['500 – 2.000 ton/mes',40],['Otro',0]]},
+          {key:'equipos',label:'Equipos Propios',grp:'op',sw:0.5,opts:[['6 o más',100],['4 – 5',75],['2 – 3',50],['0 – 1 (arriendo)',25],['Otro',0]]},
+          {key:'anios',label:'Años de Experiencia',grp:'ex',sw:0.6,opts:[['Mayor a 5 años',100],['Menor a 5 años',60],['Sin experiencia',0]]},
+          {key:'hierro',label:'Experiencia en Hierro',grp:'ex',sw:0.4,opts:[['Sí, faenas de hierro',100],['No, pero otros minerales',60],['Sin experiencia',0]]},
+          {key:'relacion',label:'Relación CMP',grp:'re',sw:1,opts:[['Sí',100],['No',40]]},
+          {key:'solvencia',label:'Solvencia',grp:'so',sw:1,opts:[['1 mes',100],['2 meses',70],['3 meses',40],['Más de 3 meses',20],['Otro',0]]}
+        ],
+        groupW:{op:0.45,ex:0.25,re:0.10,so:0.20},
+        classes:[[80,'A','green','Avanza automáticamente a segunda etapa; se envía automáticamente un correo solicitando documentación.'],[60,'B','lime','Avanza a segunda etapa con seguimiento del equipo CMP.'],[0,'C','amber','No avanza, queda sujeto a estudios.']]
+      }
+    };
+
+    const form=document.getElementById('calcForm');
+    const result=document.getElementById('calcResult');
+    const gauge=result.querySelector('.calc-gauge');
+    const numEl=document.getElementById('calcNum');
+    const letterEl=document.getElementById('calcLetter');
+    const catEl=document.getElementById('calcCatName');
+    const descEl=document.getElementById('calcDesc');
+    const tabs=document.querySelectorAll('.calc-tab');
+    const bonusBox=document.getElementById('calcBonus');
+    let cur='01';
+
+    function build(sys){
+      const cfg=SYS[sys];
+      bonusBox.classList.toggle('show',sys==='02');
+      form.innerHTML=cfg.criteria.map(c=>{
+        let badge='';
+        if(c.w!=null)badge=`peso ${Math.round(c.w*100)}%`;
+        else if(c.grp&&cfg.groupW&&c.sw!=null)badge=`peso ${Math.round(cfg.groupW[c.grp]*c.sw*100)}%`;
+        const opts=c.opts.map(o=>`<option value="${o[1]}">${o[0]} · ${o[1]} pts</option>`).join('');
+        return `<div class="calc-field"><label>${c.label}${badge?`<span class="wq">${badge}</span>`:''}</label><select class="calc-select" data-key="${c.key}" data-grp="${c.grp||''}">${opts}</select></div>`;
+      }).join('');
+      form.querySelectorAll('select').forEach(s=>s.addEventListener('change',calc));
+      calc();
+    }
+
+    function calc(){
+      const cfg=SYS[cur];
+      const vals={};
+      form.querySelectorAll('select').forEach(s=>{vals[s.dataset.key]=+s.value;});
+      let total=0;
+      if(cfg.type==='lineal'){
+        cfg.criteria.forEach(c=>total+=vals[c.key]*c.w);
+      }else{
+        const op=vals.produccion*0.5+vals.equipos*0.5;
+        let ex=vals.anios*0.6+vals.hierro*0.4+20; if(ex>100)ex=100;
+        const re=vals.relacion, so=vals.solvencia;
+        total=op*cfg.groupW.op+ex*cfg.groupW.ex+re*cfg.groupW.re+so*cfg.groupW.so;
+      }
+      const cl=cfg.classes.find(c=>total>=c[0])||cfg.classes[cfg.classes.length-1];
+      total=Math.round(total);
+      const grad=grads[cl[2]];
+      result.style.setProperty('--rg',grad);
+      gauge.style.setProperty('--cp',total);
+      numEl.textContent=total;
+      letterEl.textContent=cl[1];
+      catEl.textContent='Categoría '+cl[1];
+      descEl.textContent=cl[3];
+    }
+
+    tabs.forEach(t=>t.addEventListener('click',()=>{
+      tabs.forEach(x=>x.classList.remove('is-active'));
+      t.classList.add('is-active');
+      cur=t.dataset.sys;
+      build(cur);
+    }));
+    build('01');
+  })();
+</script>
+</body>
+</html>
